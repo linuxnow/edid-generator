@@ -234,7 +234,7 @@ def build_edid(timing, name="Custom LCD"):
         ((ord('L') - 64) << 10) | ((ord('N') - 64) << 5) | (ord('X') - 64)
     )
     edid[10:12] = struct.pack('<H', 0x0001)  # Product code
-    edid[12:16] = struct.pack('<I', 1)        # Serial
+    edid[12:16] = struct.pack('<I', 0)        # Serial (0 = not specified)
 
     # Manufacture date
     edid[16] = 1    # Week 1
@@ -256,8 +256,8 @@ def build_edid(timing, name="Custom LCD"):
     # Gamma 2.2
     edid[23] = 120
 
-    # Feature support: RGB, preferred timing in DTD1
-    edid[24] = 0x0A
+    # Feature support: RGB, sRGB default, preferred timing in DTD1
+    edid[24] = 0x0E
 
     # Chromaticity (sRGB)
     edid[25:35] = bytes([
@@ -339,6 +339,9 @@ def build_edid(timing, name="Custom LCD"):
     edid[d3+8] = int(h_rate_khz) + 10                        # max h-rate kHz
     edid[d3+9] = t['pixel_clock_khz'] // 10000 + 1           # max pixel clock / 10 MHz
     edid[d3+10] = 0x00                                       # default GTF
+    edid[d3+11] = 0x0a                                       # linefeed (required)
+    for i in range(12, 18):
+        edid[d3+i] = 0x20                                    # space padding (required)
 
     # ── Descriptor #4: Dummy (required by EDID 1.3) ──
     d4 = 108
