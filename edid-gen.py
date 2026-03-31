@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # edid-gen.py - Generate custom EDID binaries with CVT 1.1 timing
-# Copyright (C) 2026 Pau Oliva Fora <pau@linuxnow.com>
+# Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
